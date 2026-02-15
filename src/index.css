@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── RESET ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── CSS VARIABLES ───────────────────────────────────────────────────────── */
+:root {
+  /* Core palette */
+  --ink:         #1A1714;
+  --ink-soft:    #3D3A35;
+  --ink-muted:   #7A7570;
+  --ink-faint:   #B0ACA8;
+
+  /* Backgrounds */
+  --cream:       #FAF8F5;
+  --cream-dark:  #F0EDE8;
+  --white:       #FFFFFF;
+
+  /* Border */
+  --border:      #E8E4DF;
+
+  /* Accent colors */
+  --gold:        #C8922A;
+  --gold-pale:   #FDF3E0;
+
+  --sage:        #4A7C59;
+  --sage-light:  #E8F3EC;
+
+  --rose:        #C0392B;
+  --rose-light:  #FDECEA;
+
+  --sky:         #2471A3;
+  --sky-light:   #EAF4FC;
+
+  /* Bank gradients (used as background on card visuals) */
+  --grad-hdfc:   linear-gradient(135deg, #003087, #0053B3);
+  --grad-sbi:    linear-gradient(135deg, #1A4B8C, #2E6DB4);
+  --grad-axis:   linear-gradient(135deg, #97144D, #C41C5E);
+  --grad-icici:  linear-gradient(135deg, #B5262C, #E03036);
+  --grad-amex:   linear-gradient(135deg, #007BC1, #009EE0);
+  --grad-rbl:    linear-gradient(135deg, #C41230, #E8192C);
+  --grad-default:linear-gradient(135deg, #3D3A35, #5A5650);
+}
+
+/* ── BASE ────────────────────────────────────────────────────────────────── */
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Serif Display', serif;
+  line-height: 1.2;
+}
+
+button { font-family: 'DM Sans', sans-serif; }
+
+input, select, textarea {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--ink) !important;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.fade-up { animation: fadeUp 0.4s ease both; }
+.fade-in { animation: fadeIn 0.3s ease both; }
+
+/* ── UTILITY CLASSES ─────────────────────────────────────────────────────── */
+.card-shadow {
+  box-shadow: 0 2px 12px rgba(26, 23, 20, 0.08);
+}
+
+.card-shadow-hover:hover {
+  box-shadow: 0 6px 24px rgba(26, 23, 20, 0.14);
+  transform: translateY(-2px);
+  transition: all 0.25s ease;
+}
+
+/* Utilization color classes */
+.util-green  { color: var(--sage); }
+.util-yellow { color: var(--gold); }
+.util-red    { color: var(--rose); }
+
+/* Due badge classes */
+.badge-urgent   { background: var(--rose-light);  color: var(--rose); }
+.badge-soon     { background: var(--gold-pale);   color: var(--gold); }
+.badge-ok       { background: var(--sage-light);  color: var(--sage); }
+.badge-overdue  { background: var(--rose);        color: white; }
